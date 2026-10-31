@@ -185,30 +185,38 @@ a:hover {
     color: var(--color-text-strong);
 }
 
-.vision-box,
+/* Research interests */
+.research-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.6rem;
+    margin: var(--space-heading) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.research-topics li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.15rem 0.65rem;
+    border: 1px solid #d6e5e8;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-background);
+    color: #56666a;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.research-topics [aria-hidden] {
+    color: var(--color-title);
+    font-weight: var(--weight-medium);
+}
+
 .publication-abstract {
     padding: 0.5rem 1.5rem;
     border-left: 3px solid rgba(51, 166, 187, 0.38);
-}
-
-.vision-box {
-    margin-top: 2.4rem;
-}
-
-.vision-title {
-    margin: 0 0 0.65rem;
-    font-size: 1.1rem;
-    line-height: 1.4;
-    font-weight: var(--weight-medium);
-    color: var(--color-title);
-}
-
-.vision-box p {
-    margin: 0;
-}
-
-.vision-box p + p {
-    margin-top: 0.65rem;
 }
 
 .section-header {
