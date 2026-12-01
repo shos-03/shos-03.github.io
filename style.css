@@ -4,8 +4,8 @@
     --color-title: #2f9aac;
     --color-link: #4eafc0;
     --color-text: #777;
+    --color-text-medium: #999;
     --color-text-strong: #111;
-    --color-muted: #aaa;
     --color-border: rgba(51, 166, 187, 0.16);
     --color-background: #fff;
     --font-base: futura-pt, source-han-sans-japanese, sans-serif;
@@ -16,7 +16,7 @@
     --weight-medium: 500;
     --radius-pill: 999px;
     --content-width: 760px;
-    --date-width: 6rem;
+    --date-width: 5.2rem;
     --space-section: 3.2rem;
     --space-heading: 1.067rem;
     --space-row: 0.8rem;
@@ -215,15 +215,13 @@ a:hover {
 .news-grid {
     display: grid;
     grid-template-columns: var(--date-width) minmax(0, 1fr);
-    grid-template-areas:
-        "date title"
-        ". caption";
+    grid-template-areas: "date title";
     max-width: 100%;
     margin: 0 auto;
     padding: var(--space-row) 0;
     gap: 0.25rem 0;
     border-bottom: 1px solid var(--color-border);
-    align-items: center;
+    align-items: start;
 }
 
 #news-items {
@@ -234,10 +232,10 @@ a:hover {
 
 .news-date {
     grid-area: date;
-    align-self: start;
+    line-height: 1.5;
     white-space: nowrap;
     font-weight: var(--weight-medium);
-    color: var(--color-muted);
+    color: var(--color-text-medium);
 }
 
 .news-title {
@@ -247,7 +245,7 @@ a:hover {
 }
 
 .news-caption {
-    grid-area: caption;
+    grid-column: title-start / title-end;
     font-size: 0.9rem;
     line-height: 150%;
 }
@@ -344,7 +342,7 @@ a:hover {
     inset-inline-start: 0.35rem;
     line-height: 1.5;
     font-weight: var(--weight-medium);
-    color: var(--color-text);
+    color: var(--color-text-medium);
 }
 
 .education-timeline .entry::before {
@@ -391,6 +389,7 @@ a:hover {
 
 .entry-period {
     font-weight: var(--weight-medium);
+    color: var(--color-text-medium);
     white-space: nowrap;
 }
 
@@ -459,6 +458,6 @@ button:focus-visible {
 
     .news-grid {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "date" "title" "caption";
+        grid-template-areas: "date" "title";
     }
 }
