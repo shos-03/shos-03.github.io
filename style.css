@@ -274,17 +274,6 @@ a:hover {
     background-color: var(--color-primary);
 }
 
-.toggle-button[aria-expanded="false"] {
-    color: var(--color-muted);
-    border-color: var(--color-muted);
-}
-
-.toggle-button[aria-expanded="false"]:hover {
-    color: var(--color-primary);
-    background-color: var(--color-background);
-    border-color: var(--color-primary);
-}
-
 [hidden] {
     display: none;
 }
@@ -355,7 +344,7 @@ a:hover {
     inset-inline-start: 0.35rem;
     line-height: 1.5;
     font-weight: var(--weight-medium);
-    color: var(--color-title);
+    color: var(--color-text);
 }
 
 .education-timeline .entry::before {
