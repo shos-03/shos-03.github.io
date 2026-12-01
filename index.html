@@ -5,10 +5,6 @@
     <meta charset="utf-8">
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/style.css">
-    <!-- <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    /> -->
     <script>
         (function(d) {
             var config = {
@@ -25,7 +21,7 @@
 
 <body>
     <main class="page">
-        <section class="profile">
+        <section>
             <div class="icon-container">
                 <div class="icon">
                     <img src="/images/icon.png" alt="Portrait of Sho Suzuki">
@@ -55,61 +51,69 @@
             </div>
         </section>
 
-        <section id="news" class="section">
+        <section id="news">
             <div class="section-header">
                 <h2 class="section-title">News</h2>
-                <div class="filter-container">
-                <button class="filter-button no-caret" aria-pressed="false">Show all</button>
-                </div>
+                <button id="news-toggle" class="toggle-button" type="button" aria-controls="news-items" aria-expanded="false" hidden>SHOW ALL</button>
             </div>
-            <div id="news-items"></div>
+            <div id="news-items" data-source="/news.html"></div>
         </section>
-        
-        <section id="publications" class="section">
+
+        <section id="publications">
             <div class="section-header">
                 <h2 class="section-title">Publications</h2>
             </div>
 
-            <div id="publications-list"></div>
+            <ol id="publications-list" class="entry-list" role="list" data-source="/publications.html"></ol>
         </section>
 
-        <section id="education" class="section">
+        <section id="education">
             <div class="section-header">
                 <h2 class="section-title">Education</h2>
             </div>
-            <div class="education-grid">
-                <div class="education-row">
-                    <span class="edu-term">2026.04</span>
-                    <span class="edu-school">早稲田大学 大学院先進理工学研究科 電気・情報生命専攻 修士課程 入学</span>
-                </div>
-                <div class="education-row">
-                    <span class="edu-term">2026.03</span>
-                    <span class="edu-school">早稲田大学 先進理工学部 電気・情報生命工学科 卒業</span>
-                    <span class="edu-caption"><a href="https://www.sice.jp/act/awards/sice_student_award.html">SICE優秀学生賞</a></span>
-                </div>
-                <div class="education-row">
-                    <span class="edu-term">2022.03</span>
-                    <span class="edu-school">開成高等学校 卒業</span>
-                </div>
-            </div>
+            <ul class="entry-list education-timeline" role="list">
+                <li class="entry entry-current">
+                    <div class="entry-meta">
+                        <span class="entry-period"><time datetime="2026-04">2026.04</time> - 現在</span>
+                    </div>
+                    <div class="entry-title">早稲田大学 大学院先進理工学研究科 電気・情報生命専攻 修士課程</div>
+                </li>
+                <li class="entry">
+                    <div class="entry-meta">
+                        <span class="entry-period"><time datetime="2022-04">2022.04</time> - <time datetime="2026-03">2026.03</time></span>
+                    </div>
+                    <div class="entry-title">早稲田大学 先進理工学部 電気・情報生命工学科</div>
+                    <div class="entry-meta">
+                        <a href="https://www.sice.jp/act/awards/sice_student_award.html">SICE優秀学生賞</a>
+                    </div>
+                </li>
+                <li class="entry">
+                    <div class="entry-meta">
+                        <span class="entry-period"><time datetime="2019-04">2019.04</time> - <time datetime="2022-03">2022.03</time></span>
+                    </div>
+                    <div class="entry-title">開成高等学校</div>
+                </li>
+            </ul>
         </section>
 
-        <section id="experience" class="section">
+        <section id="experience">
             <div class="section-header">
                 <h2 class="section-title">Experience</h2>
             </div>
-            <div class="education-grid">
-                <div class="education-row">
-                    <span class="edu-term">2026.11–</span>
-                    <span class="edu-school"><a href="https://willbear.jp/">株式会社Will Bear</a></span>
-                    <span class="edu-caption">長期インターン，研究開発</span>
-                </div>
-                <div class="education-row">
-                    <span class="edu-term">2025.04 &ndash;</span>
-                    <span class="edu-school">ティーチングアシスタント（TA）</span>
-                    <span class="edu-caption">理工学基礎実験2B（<a href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=2800250004012025280025000428&pLng=jp">2025</a>），プロジェクト研究A（<a href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=2806013003012026280601300328&pLng=jp">2026</a>），回路理論B（<a href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=2806012005022026280601200528&pLng=jp">2026</a>）</span>
-                </div>
-            </div>
+            <ul class="entry-list" role="list">
+                <li class="entry">
+                    <div class="entry-title"><a href="https://willbear.jp/">株式会社Will Bear</a></div>
+                    <div class="entry-meta">
+                        <span>2026.11 - 現在，長期インターン，研究開発</span>
+                    </div>
+                </li>
+                <li class="entry">
+                    <div class="entry-title">ティーチングアシスタント（TA）</div>
+                    <div class="entry-meta">
+                        <span>理工学基礎実験2B（<a href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=2800250004012025280025000428&pLng=jp">2025</a>），プロジェクト研究A（<a href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=2806013003012026280601300328&pLng=jp">2026</a>），回路理論B（<a href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=2806012005022026280601200528&pLng=jp">2026</a>）</span>
+                    </div>
+                </li>
+            </ul>
         </section>
 
         <p class="copy-right">© 2026 Suzuki, Sho</p>

@@ -1,217 +1,59 @@
-const SELECTORS = {
-    grid: '.grid-container',
-    newsSection: '#news',
-    publicationsSection: '#publications',
-    publicationsList: '#publications-list',
-};
 document.addEventListener('DOMContentLoaded', () => {
-    shuffleGrid(SELECTORS.grid);
     applyTextTypography(document.querySelector('main'));
-    loadExternalContent().then(() => {
-        initPublicationFilters();
-        initPublicationAbstractToggles();
-        initNewsToggle();
-        applyTextTypography(document.querySelector('main'));
-    });
+    loadSection('news-items', initNewsToggle);
+    loadSection('publications-list', initPublicationAbstractToggles);
 });
 
-function shuffleGrid(selector) {
-    const gridContainer = document.querySelector(selector);
-    if (!gridContainer) return;
+async function loadSection(id, initialize) {
+    const target = document.getElementById(id);
+    if (!target) return;
 
-    const imageContainers = Array.from(gridContainer.children);
-    imageContainers
-        .sort(() => Math.random() - 0.5)
-        .forEach(container => gridContainer.appendChild(container));
-}
+    const url = target.dataset.source;
 
-function initPublicationFilters() {
-    const publicationsList = document.querySelector(SELECTORS.publicationsList);
-    if (!publicationsList) return;
+    try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    const filterContainer = document.querySelector(`${SELECTORS.publicationsSection} .filter-container`);
-    const listItems = Array.from(publicationsList.querySelectorAll('.publication-item'));
-
-    const filters = [
-        { key: 'type', buttonId: 'filter-button-type', dropdownId: 'filter-dropdown-type', defaultLabel: 'TYPE' },
-        { key: 'year', buttonId: 'filter-button-year', dropdownId: 'filter-dropdown-year', defaultLabel: 'YEAR' },
-    ];
-
-    const reviewToggleButton = document.getElementById('filter-button-review');
-    const activeFilters = filters.reduce((acc, { key }) => ({ ...acc, [key]: 'all' }), {});
-    let reviewOnly = false;
-
-    const applyFilters = () => {
-        listItems.forEach(item => {
-            const typeMatch = activeFilters.type === 'all' || item.dataset.type === activeFilters.type;
-            const yearMatch = activeFilters.year === 'all' || item.dataset.year === activeFilters.year;
-            const reviewMatch = !reviewOnly || item.dataset.review === 'Reviewed';
-            item.style.display = typeMatch && yearMatch && reviewMatch ? '' : 'none';
-        });
-    };
-
-    const closeAllDropdowns = () => {
-        filters.forEach(({ buttonId, dropdownId }) => {
-            const dropdown = document.getElementById(dropdownId);
-            const button = document.getElementById(buttonId);
-            if (dropdown) dropdown.classList.add('hidden');
-            if (button) button.classList.remove('open');
-        });
-    };
-
-    const setButtonLabel = (button, defaultLabel, value) => {
-        if (!button) return;
-        button.textContent = value === 'all' ? defaultLabel : value;
-        applyTextTypography(button);
-        button.classList.toggle('all', value === 'all');
-    };
-
-    filters.forEach(({ key, buttonId, dropdownId, defaultLabel }) => {
-        const button = document.getElementById(buttonId);
-        const dropdown = document.getElementById(dropdownId);
-        if (!button || !dropdown) return;
-
-        setButtonLabel(button, defaultLabel, 'all');
-
-        button.addEventListener('click', event => {
-            event.stopPropagation();
-            const wasHidden = dropdown.classList.contains('hidden');
-            closeAllDropdowns();
-            if (wasHidden) {
-                dropdown.classList.remove('hidden');
-                button.classList.add('open');
-            }
-        });
-
-        dropdown.querySelectorAll('.filter-option').forEach(option => {
-            option.addEventListener('click', event => {
-                event.stopPropagation();
-                const selected = option.dataset.filter || 'all';
-                activeFilters[key] = selected;
-                setButtonLabel(button, defaultLabel, selected);
-                closeAllDropdowns();
-                applyFilters();
-            });
-        });
-    });
-
-    document.addEventListener('click', event => {
-        if (filterContainer && !filterContainer.contains(event.target)) {
-            closeAllDropdowns();
-        }
-    });
-
-    if (reviewToggleButton) {
-        reviewToggleButton.classList.add('inactive');
-        reviewToggleButton.addEventListener('click', () => {
-            reviewOnly = !reviewOnly;
-            reviewToggleButton.classList.toggle('active', reviewOnly);
-            reviewToggleButton.classList.toggle('inactive', !reviewOnly);
-            reviewToggleButton.setAttribute('aria-pressed', String(reviewOnly));
-            applyFilters();
-        });
+        target.innerHTML = await response.text();
+        initialize(target);
+        applyTextTypography(target);
+    } catch (error) {
+        console.warn(`Failed to load ${url}:`, error);
     }
-
-    applyFilters();
 }
 
-function initPublicationAbstractToggles() {
-    const publicationsList = document.querySelector(SELECTORS.publicationsList);
-    if (!publicationsList) return;
+function initNewsToggle(list) {
+    const button = document.getElementById('news-toggle');
+    const extraItems = Array.from(list.querySelectorAll('.news-grid')).slice(2);
+    if (!button || !extraItems.length) return;
 
-    publicationsList.querySelectorAll('.publication-item').forEach(item => {
+    extraItems.forEach(item => { item.hidden = true; });
+    button.hidden = false;
+
+    button.addEventListener('click', () => {
+        const showAll = button.getAttribute('aria-expanded') === 'false';
+        button.setAttribute('aria-expanded', String(showAll));
+        button.textContent = showAll ? 'SHOW LESS' : 'SHOW ALL';
+        applyTextTypography(button);
+
+        extraItems.forEach(item => { item.hidden = !showAll; });
+    });
+}
+
+function initPublicationAbstractToggles(list) {
+    list.querySelectorAll('.publication-item').forEach(item => {
         const button = item.querySelector('.abstract-toggle');
         const abstract = item.querySelector('.publication-abstract');
         if (!button || !abstract) return;
-        button.textContent = 'SHOW ABS';
-        applyTextTypography(button);
-        button.setAttribute('aria-expanded', 'false');
-        button.classList.add('inactive');
-        abstract.classList.add('is-hidden');
-    });
 
-    publicationsList.addEventListener('click', event => {
-        const button = event.target.closest('.abstract-toggle');
-        if (!button || !publicationsList.contains(button)) return;
-
-        const item = button.closest('.publication-item');
-        const abstract = item ? item.querySelector('.publication-abstract') : null;
-        if (!abstract) return;
-
-        const wasHidden = abstract.classList.contains('is-hidden');
-        abstract.classList.toggle('is-hidden');
-        button.textContent = wasHidden ? 'HIDE ABS' : 'SHOW ABS';
-        applyTextTypography(button);
-        button.classList.toggle('active', wasHidden);
-        button.classList.toggle('inactive', !wasHidden);
-        button.setAttribute('aria-expanded', String(wasHidden));
-    });
-
-}
-
-function initNewsToggle() {
-    const newsSection = document.querySelector(SELECTORS.newsSection);
-    if (!newsSection) return;
-
-    const newsItems = Array.from(newsSection.querySelectorAll('.news-grid'));
-    const toggleButton = newsSection.querySelector('.filter-button');
-    const visibleCount = 2;
-    const labelText = 'Show all';
-
-    if (!toggleButton || newsItems.length <= visibleCount) {
-        if (toggleButton) toggleButton.classList.add('is-hidden');
-        return;
-    }
-
-    newsItems.slice(visibleCount).forEach(item => item.classList.add('is-hidden'));
-
-    let showAll = false;
-    toggleButton.classList.add('inactive');
-    toggleButton.textContent = labelText;
-    applyTextTypography(toggleButton);
-    toggleButton.setAttribute('aria-pressed', 'false');
-
-    const updateNewsVisibility = () => {
-        newsItems.forEach((item, index) => {
-            item.classList.toggle('is-hidden', !showAll && index >= visibleCount);
+        button.addEventListener('click', () => {
+            const expanded = abstract.hidden;
+            abstract.hidden = !expanded;
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? 'HIDE ABS' : 'SHOW ABS';
+            applyTextTypography(button);
         });
-    };
-
-    toggleButton.addEventListener('click', () => {
-        showAll = !showAll;
-        toggleButton.classList.toggle('active', showAll);
-        toggleButton.classList.toggle('inactive', !showAll);
-        toggleButton.setAttribute('aria-pressed', String(showAll));
-        toggleButton.textContent = showAll ? 'Show less' : labelText;
-        applyTextTypography(toggleButton);
-        updateNewsVisibility();
     });
-}
-
-function loadExternalContent() {
-    const loadTargets = [
-        { selector: '#news-items', url: '/news.html' },
-        { selector: '#publications-list', url: '/publications.html' },
-    ];
-
-    return Promise.all(loadTargets.map(({ selector, url }) => loadHtmlInto(selector, url)))
-        .catch(error => {
-            console.warn('Failed to load external content:', error);
-        });
-}
-
-function loadHtmlInto(selector, url) {
-    const target = document.querySelector(selector);
-    if (!target) return Promise.resolve();
-
-    return fetch(url, { cache: 'no-store' })
-        .then(response => {
-            if (!response.ok) throw new Error(`Failed to load ${url}`);
-            return response.text();
-        })
-        .then(html => {
-            target.innerHTML = html;
-        });
 }
 
 function applyTextTypography(root) {
