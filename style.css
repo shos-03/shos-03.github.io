@@ -395,11 +395,14 @@ a:hover {
 }
 
 .publication-meta {
-    align-items: flex-end;
+    display: flow-root;
 }
 
 .publication-meta .abstract-toggle {
-    margin-inline-start: auto;
+    float: inline-end;
+    margin-inline-start: 0.9rem;
+    block-size: 1.5em;
+    padding-block: 0;
 }
 
 .publication-abstract {
