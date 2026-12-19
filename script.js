@@ -1,6 +1,8 @@
 import { applyTextTypography } from './typography.js';
 
 const MAX_VISIBLE_NEWS = 5;
+// Web fonts can shift the bottom by a few pixels after anchor navigation.
+const BOTTOM_TOLERANCE_PX = 4;
 const STATUS_FILLS = new Map([
     ['in preparation', '25%'],
     ['submitted', '50%'],
@@ -11,8 +13,62 @@ const STATUS_FILLS = new Map([
 ]);
 
 applyTextTypography(document.querySelector('main'));
-initSection('news-items', initNews);
-initSection('publications-list', initPublications);
+initNavigation();
+
+const initialHash = location.hash;
+Promise.all([
+    initSection('news-items', initNews),
+    initSection('publications-list', initPublications),
+]).then(async () => {
+    if (!initialHash) return;
+    await document.fonts.ready;
+    if (location.hash !== initialHash) return;
+    document.getElementById(initialHash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+});
+
+function initNavigation() {
+    const root = document.documentElement;
+    const items = Array.from(document.querySelectorAll('.page-nav a'), link => ({
+        link,
+        section: document.getElementById(link.hash.slice(1)),
+    }));
+    const home = items[0].link;
+    let currentLink;
+
+    function getActiveLink() {
+        const offset = parseFloat(getComputedStyle(root).scrollPaddingTop);
+        const atBottom = window.scrollY + root.clientHeight >= root.scrollHeight - BOTTOM_TOLERANCE_PX;
+
+        // Several anchors can share the same scroll position near the end.
+        const target = items.find(({ link }) => link.hash === location.hash);
+        if (target) {
+            const distance = target.section.getBoundingClientRect().top - offset;
+            if (Math.abs(distance) <= 1 || (atBottom && distance > 0)) return target.link;
+        }
+
+        if (window.scrollY <= 0) return home;
+        if (atBottom) return items.at(-1).link;
+
+        // Track the last heading in the top quarter of the viewport, up to 200px.
+        const threshold = Math.max(offset + 1, Math.min(200, root.clientHeight * 0.25));
+        return items.findLast(({ section }) => section.getBoundingClientRect().top <= threshold)?.link ?? home;
+    }
+
+    function update() {
+        const activeLink = getActiveLink();
+        if (activeLink === currentLink) return;
+        currentLink?.removeAttribute('aria-current');
+        activeLink.setAttribute('aria-current', 'location');
+        currentLink = activeLink;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('hashchange', update);
+    const observer = new ResizeObserver(update);
+    items.forEach(({ section }) => observer.observe(section));
+    update();
+}
 
 async function initSection(id, initialize) {
     const list = document.getElementById(id);

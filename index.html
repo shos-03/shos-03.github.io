@@ -16,49 +16,53 @@
         })(document);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Suzuki, Sho</title>
+    <title>鈴木 翔 ｜ Suzuki, Sho</title>
 </head>
 
 <body>
+    <nav class="page-nav" aria-label="ページ内ナビゲーション">
+        <a href="#home" lang="en">Home</a>
+        <a href="#news" lang="en">News</a>
+        <a href="#publications" lang="en">Publications</a>
+        <a href="#biography" lang="en">Biography</a>
+    </nav>
     <main class="page">
-        <header class="profile">
+        <header id="home" class="profile">
             <img class="profile-photo" src="/images/icon.png" alt="Portrait of Sho Suzuki">
             <div class="profile-text">
                 <h1 class="profile-name">鈴木 翔 ｜ Suzuki, Sho</h1>
                 <p class="profile-affiliation">
                     早稲田大学 大学院先進理工学研究科 電気・情報生命専攻 修士課程1年．<a href="https://wasalab.w.waseda.jp/index.html">和佐研究室</a>所属，<a href="https://dpt-pep.w.waseda.jp/">PEPプログラム</a>生．
                 </p>
+                <p class="research-overview">再生可能エネルギーの出力変動や時間的偏在に対応するため，蓄電池やEVなどDERの活用が求められています．複雑な運用制約を持つ多数のDERを有効に活用するため，スケーラブルな最適化手法の構築に取り組んでいます．</p>
                 <ul class="research-topics" aria-label="Research interests" lang="en" role="list">
                     <li><span aria-hidden="true">#</span> distributed energy resources</li>
                     <li><span aria-hidden="true">#</span> scalable optimization</li>
+                    <li><span aria-hidden="true">#</span> distributed optimization</li>
                     <li><span aria-hidden="true">#</span> systems &amp; control</li>
                 </ul>
-                <details class="research-overview">
-                    <summary class="toggle-button" lang="en">Research Overview</summary>
-                    <p>再生可能エネルギーの出力変動や時間的偏在に対応するため，蓄電池や電気自動車（EV）などの分散型エネルギー源（DER）が持つフレキシビリティの活用が求められています．複雑な運用制約を持つ多数のDERを有効に活用するため，分散最適化に基づく手法の開発と集中最適化の効率化の両面から，スケーラブルな最適化手法の構築に取り組んでいます．</p>
-                </details>
             </div>
         </header>
 
         <section id="news">
             <div class="section-header">
-                <h2 class="section-title">News</h2>
+                <h2 class="section-title" lang="en">News</h2>
             </div>
             <ul id="news-items" class="entry-list" role="list" data-source="/news.html"></ul>
         </section>
 
         <section id="publications">
             <div class="section-header">
-                <h2 class="section-title">Publications</h2>
+                <h2 class="section-title" lang="en">Publications</h2>
             </div>
             <ol id="publications-list" class="entry-list" role="list" data-source="/publications.html" reversed></ol>
         </section>
 
-        <section id="education">
+        <section id="biography">
             <div class="section-header">
-                <h2 class="section-title">Education</h2>
+                <h2 class="section-title" lang="en">Biography</h2>
             </div>
-            <ul class="entry-list education-timeline" role="list">
+            <ul id="education" class="entry-list education-timeline" role="list" aria-label="学歴">
                 <li class="entry entry-current">
                     <div class="entry-meta">
                         <span class="entry-period"><time datetime="2026-04">2026.04</time> – 現在</span>
@@ -81,13 +85,8 @@
                     <div class="entry-title">開成高等学校</div>
                 </li>
             </ul>
-        </section>
 
-        <section id="experience">
-            <div class="section-header">
-                <h2 class="section-title">Experience</h2>
-            </div>
-            <ul class="entry-list" role="list">
+            <ul id="experience" class="entry-list" role="list" aria-label="職歴">
                 <li class="entry">
                     <div class="entry-title"><a href="https://willbear.jp/">株式会社Will Bear</a></div>
                     <div class="entry-meta">
@@ -103,7 +102,7 @@
             </ul>
         </section>
 
-        <p class="copyright">© 2026 Suzuki, Sho</p>
+        <footer class="copyright" lang="en">© 2026 Suzuki, Sho</footer>
     </main>
     <script type="module" src="/script.js"></script>
 </body>

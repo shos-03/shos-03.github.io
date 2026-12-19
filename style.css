@@ -30,6 +30,8 @@
 
     --radius-pill: 999px;
     --content-width: 760px;
+    --nav-padding-top: 0.4rem;
+    --nav-height: calc(2.4rem + var(--nav-padding-top));
     --date-width: 5.2rem;
     --space-section: 3.2rem;
     --space-heading: 1.067rem;
@@ -45,6 +47,7 @@
 html {
     min-height: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 1.2rem);
     font-family: var(--font-base);
     font-size: 15px;
     line-height: 1.67;
@@ -62,7 +65,7 @@ body {
     margin: 0;
     display: flex;
     justify-content: center;
-    padding: 3rem max(1rem, 2%) 0;
+    padding: var(--nav-height) max(1rem, 2%) 0;
     background-color: var(--color-background);
 }
 
@@ -83,14 +86,13 @@ a:hover,
 }
 
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
     outline: 2px solid var(--color-interactive);
     outline-offset: 3px;
 }
 
 /* Typography */
-.research-overview p:lang(ja),
+.research-overview:lang(ja),
 .news-title:lang(ja),
 .news-caption:lang(ja),
 .publication-abstract:lang(ja) {
@@ -129,12 +131,39 @@ summary:focus-visible {
     width: min(var(--content-width), 100%);
 }
 
-/* Anchor offset */
-#publications,
-#education {
-    scroll-margin-top: 3.5rem;
+/* Page navigation */
+.page-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    height: var(--nav-height);
+    padding-inline: max(2rem, (100% - 80rem) / 2);
+    background: color-mix(in srgb, var(--color-background) 85%, transparent);
 }
 
+.page-nav a {
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-padding-top);
+    font-size: calc(1rem * var(--latin-font-scale));
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.page-nav a[aria-current="location"] {
+    color: var(--color-accent);
+}
+
+@media (hover: hover) {
+    .page-nav a:hover {
+        color: var(--color-interactive);
+    }
+}
+
+/* Section headings */
 .section-header {
     display: flex;
     align-items: center;
@@ -180,11 +209,6 @@ summary:focus-visible {
     white-space: nowrap;
     color: var(--color-interactive);
     cursor: pointer;
-    list-style: none;
-}
-
-.toggle-button::-webkit-details-marker {
-    display: none;
 }
 
 .toggle-button::before {
@@ -197,8 +221,7 @@ summary:focus-visible {
     transform: translateY(-20%) rotate(45deg);
 }
 
-.toggle-button[aria-expanded="true"]::before,
-details[open] > .toggle-button::before {
+.toggle-button[aria-expanded="true"]::before {
     transform: translateY(20%) rotate(225deg);
 }
 
@@ -283,12 +306,18 @@ details[open] > .toggle-button::before {
 }
 
 .profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-heading);
     flex: 1;
     min-width: 0;
 }
 
-.profile-name {
+.profile-text > * {
     margin: 0;
+}
+
+.profile-name {
     font-size: 1.5rem;
     line-height: 1.5;
     font-weight: var(--weight-medium);
@@ -300,7 +329,7 @@ details[open] > .toggle-button::before {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem 0.6rem;
-    margin: var(--space-heading) 0 0;
+    max-width: 32rem;
     padding: 0;
     list-style: none;
 }
@@ -314,16 +343,6 @@ details[open] > .toggle-button::before {
 .research-topics [aria-hidden] {
     color: var(--color-accent);
     font-weight: var(--weight-medium);
-}
-
-.research-overview {
-    margin-top: var(--space-meta);
-}
-
-.research-overview p {
-    margin: 0;
-    padding-left: 1rem;
-    border-left: 3px solid var(--color-abstract-border);
 }
 
 /* News grid */
@@ -394,7 +413,11 @@ details[open] > .toggle-button::before {
     border-left: 3px solid var(--color-abstract-border);
 }
 
-/* Education */
+/* Biography */
+#biography .entry-list + .entry-list {
+    border-top: 0;
+}
+
 .education-timeline .entry::before {
     width: 0.5rem;
     height: 0.5rem;
@@ -439,7 +462,7 @@ details[open] > .toggle-button::before {
 /* Responsive */
 @media (max-width: 768px) {
     body {
-        padding: 1.6rem 1.067rem 0;
+        padding-inline: 1.067rem;
     }
 
     .profile {
@@ -458,8 +481,24 @@ details[open] > .toggle-button::before {
         --space-section: 2.4rem;
     }
 
+    .page-nav {
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-inline: 4vw;
+    }
+
+    .page-nav a {
+        font-size: min(4.2vw, 1.067rem);
+    }
+
     .news-item {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "date" "title";
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
