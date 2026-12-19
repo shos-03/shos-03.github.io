@@ -131,6 +131,7 @@ function initPublications(list) {
     list.querySelectorAll('.publication-abstract').forEach(initAbstract);
 
     const items = Array.from(list.querySelectorAll(':scope > .publication-item'));
+    numberPublications(items);
     const published = items.filter(item => !item.querySelector('.publication-status'));
     if (!published.length || published.length === items.length) return;
 
@@ -138,9 +139,15 @@ function initPublications(list) {
     filter.checked = false;
     filter.closest('label').hidden = false;
     filter.addEventListener('change', () => {
-        // Keep the reversed list numbering in sync with the visible entries.
-        list.replaceChildren(...(filter.checked ? published : items));
+        const visible = filter.checked ? published : items;
+        numberPublications(visible);
+        list.replaceChildren(...visible);
     });
+}
+
+// Safari can reuse stale list-item counters after filtering a reversed list.
+function numberPublications(items) {
+    items.forEach((item, index) => { item.value = items.length - index; });
 }
 
 function setStatusFill(badge) {
