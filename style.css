@@ -183,18 +183,23 @@ a:hover {
     list-style: none;
 }
 
-.research-topics li {
+/* Research and publication badges */
+.research-topics li,
+.publication-status {
     display: inline-flex;
-    align-items: baseline;
     gap: 0.3rem;
-    padding: 0.15rem 0.65rem;
     border: 1px solid #d6e5e8;
     border-radius: var(--radius-pill);
     background-color: var(--color-background);
     color: #56666a;
-    font-size: 0.9rem;
     line-height: 1.4;
     white-space: nowrap;
+}
+
+.research-topics li {
+    align-items: baseline;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.9rem;
 }
 
 .research-topics [aria-hidden] {
@@ -393,6 +398,22 @@ a:hover {
     white-space: nowrap;
 }
 
+.publication-status {
+    align-items: center;
+    margin-inline-start: 0.3rem;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.8rem;
+    vertical-align: 0.05rem;
+}
+
+.publication-status::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--color-title);
+}
+
 .publication-meta {
     display: flow-root;
 }
@@ -402,6 +423,12 @@ a:hover {
     margin-inline-start: 0.9rem;
     block-size: 1.5em;
     padding-block: 0;
+}
+
+.abstract-toggle:disabled {
+    color: var(--color-text-medium);
+    border-color: currentColor;
+    cursor: not-allowed;
 }
 
 .publication-abstract {

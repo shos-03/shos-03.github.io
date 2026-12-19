@@ -43,8 +43,11 @@ function initNewsToggle(list) {
 function initPublicationAbstractToggles(list) {
     list.querySelectorAll('.publication-item').forEach(item => {
         const button = item.querySelector('.abstract-toggle');
+        if (!button) return;
+
         const abstract = item.querySelector('.publication-abstract');
-        if (!button || !abstract) return;
+        button.disabled = !abstract?.textContent.trim();
+        if (button.disabled) return;
 
         button.addEventListener('click', () => {
             const expanded = abstract.hidden;
