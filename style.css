@@ -295,10 +295,6 @@ details[open] > .toggle-button::before {
     color: var(--color-text-strong);
 }
 
-.profile-affiliation > span {
-    display: inline-block;
-}
-
 /* Research interests */
 .research-topics {
     display: flex;
