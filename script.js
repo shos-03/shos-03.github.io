@@ -129,6 +129,18 @@ function initNews(list) {
 function initPublications(list) {
     list.querySelectorAll('.publication-status').forEach(setStatusFill);
     list.querySelectorAll('.publication-abstract').forEach(initAbstract);
+
+    const items = Array.from(list.querySelectorAll(':scope > .publication-item'));
+    const published = items.filter(item => !item.querySelector('.publication-status'));
+    if (!published.length || published.length === items.length) return;
+
+    const filter = document.getElementById('publications-filter');
+    filter.checked = false;
+    filter.closest('label').hidden = false;
+    filter.addEventListener('change', () => {
+        // Keep the reversed list numbering in sync with the visible entries.
+        list.replaceChildren(...(filter.checked ? published : items));
+    });
 }
 
 function setStatusFill(badge) {
