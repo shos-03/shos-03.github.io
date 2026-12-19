@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     applyTextTypography(document.querySelector('main'));
     loadSection('news-items', initNewsToggle);
-    loadSection('publications-list', initPublicationAbstractToggles);
+    loadSection('publications-list', initPublications);
 });
 
 async function loadSection(id, initialize) {
@@ -40,7 +40,23 @@ function initNewsToggle(list) {
     });
 }
 
-function initPublicationAbstractToggles(list) {
+function initPublications(list) {
+    const statusFills = new Map([
+        ['in preparation', '25%'],
+        ['submitted', '50%'],
+        ['under review', '50%'],
+        ['accepted', '75%'],
+        ['to be presented', '75%'],
+        ['in press', '75%'],
+    ]);
+
+    list.querySelectorAll('.publication-status').forEach(badge => {
+        const status = badge.textContent.trim().toLowerCase();
+        if (statusFills.has(status)) {
+            badge.style.setProperty('--status-fill', statusFills.get(status));
+        }
+    });
+
     list.querySelectorAll('.publication-item').forEach(item => {
         const button = item.querySelector('.abstract-toggle');
         if (!button) return;

@@ -408,10 +408,11 @@ a:hover {
 
 .publication-status::before {
     content: "";
-    width: 0.4rem;
-    height: 0.4rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid var(--color-title);
     border-radius: 50%;
-    background-color: var(--color-title);
+    background: conic-gradient(var(--color-title) var(--status-fill, 0%), transparent 0);
 }
 
 .publication-meta {
