@@ -62,8 +62,10 @@ function initPublications(list) {
         if (!button) return;
 
         const abstract = item.querySelector('.publication-abstract');
-        button.disabled = !abstract?.textContent.trim();
-        if (button.disabled) return;
+        if (!abstract?.textContent.trim()) {
+            button.remove();
+            return;
+        }
 
         button.addEventListener('click', () => {
             const expanded = abstract.hidden;
