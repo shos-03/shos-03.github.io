@@ -16,7 +16,7 @@
     /* Borders and lines */
     --color-border: color-mix(in srgb, var(--color-accent) 16%, transparent);
     --color-badge-border: color-mix(in srgb, var(--color-accent) 18%, transparent);
-    --color-timeline-line: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    --color-timeline-line: color-mix(in srgb, var(--color-accent) 32%, var(--color-background));
     --color-abstract-border: color-mix(in srgb, var(--color-accent) 38%, transparent);
 
     /* Typography */
@@ -33,6 +33,8 @@
     --nav-padding-top: 0.4rem;
     --nav-height: calc(2.4rem + var(--nav-padding-top));
     --date-width: 5.2rem;
+    --entry-indent: 2.4rem;
+    --entry-marker-x: 0.95rem;
     --space-section: 3.2rem;
     --space-heading: 1.067rem;
     --space-row: 0.8rem;
@@ -93,7 +95,7 @@ input:focus-visible {
 }
 
 /* Typography */
-.research-overview:lang(ja),
+.research-overview p:lang(ja),
 .news-title:lang(ja),
 .news-caption:lang(ja),
 .publication-abstract:lang(ja) {
@@ -182,6 +184,23 @@ input:focus-visible {
     color: var(--color-accent);
 }
 
+.subheading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: var(--weight-regular);
+    line-height: 1.4;
+    color: var(--color-accent);
+}
+
+.subheading::after {
+    content: "";
+    border-top: 1px solid var(--color-border);
+}
+
 /* Shared components */
 /* Research and publication badges */
 .research-topics li,
@@ -234,7 +253,6 @@ input:focus-visible {
 }
 
 .entry {
-    --entry-indent: 2.4rem;
     --entry-marker-offset: calc(var(--space-row) + 0.75rem);
     overflow-wrap: anywhere;
     position: relative;
@@ -250,11 +268,11 @@ input:focus-visible {
 }
 
 .entry::before,
-.education-timeline .entry:not(:last-child)::after {
+.timeline .entry:not(:last-child)::after {
     content: "";
     position: absolute;
     inset-block-start: var(--entry-marker-offset);
-    inset-inline-start: 0.95rem;
+    inset-inline-start: var(--entry-marker-x);
     pointer-events: none;
 }
 
@@ -325,7 +343,11 @@ input:focus-visible {
     color: var(--color-text-strong);
 }
 
-/* Research interests */
+/* Research overview */
+.research-overview p {
+    margin: var(--space-row) 0 0;
+}
+
 .research-topics {
     display: flex;
     flex-wrap: wrap;
@@ -435,33 +457,59 @@ input:focus-visible {
 }
 
 /* Biography */
-#biography .entry-list + .entry-list {
+#biography .subheading {
+    position: relative;
+    padding-inline-start: var(--entry-indent);
+}
+
+#biography .subheading svg {
+    position: absolute;
+    inset-inline-start: var(--entry-marker-x);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.4rem;
+    fill: none;
+    stroke: var(--color-timeline-line);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.timeline + .subheading {
+    margin-top: var(--space-heading);
+}
+
+.subheading + .entry-list {
     border-top: 0;
 }
 
-.education-timeline .entry::before {
+.timeline:not(:last-child) .entry:last-child {
+    border-bottom: 0;
+}
+
+.timeline .entry::before {
     width: 0.5rem;
     height: 0.5rem;
 }
 
-.education-timeline .entry:not(.entry-current)::before {
+.timeline .entry:not(.entry-current)::before {
     border: 1px solid var(--color-accent);
     background: var(--color-background);
 }
 
-.education-timeline .entry:not(:last-child)::after {
+.timeline .entry:not(:last-child)::after {
     inset-block-end: calc(-1px - var(--entry-marker-offset));
     width: 1px;
     background: var(--color-timeline-line);
     transform: translateX(-50%);
 }
 
-.education-timeline .entry-meta:first-child {
+.timeline .entry-meta:first-child {
     margin-top: 0;
     line-height: 1.5rem;
 }
 
-.education-timeline .entry-title {
+.timeline .entry-title {
     margin-top: 0.2rem;
 }
 
@@ -482,7 +530,8 @@ input:focus-visible {
 
 /* Responsive */
 @media (max-width: 768px) {
-    body {
+    body,
+    .page-nav {
         padding-inline: 1.067rem;
     }
 
@@ -497,15 +546,16 @@ input:focus-visible {
     }
 }
 
-@media (max-width: 480px) {
-    :root {
-        --space-section: 2.4rem;
-    }
-
+@media (max-width: 560px) {
     .page-nav {
         justify-content: space-between;
         gap: 0.5rem;
-        padding-inline: 4vw;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --space-section: 2.4rem;
     }
 
     .page-nav a {
